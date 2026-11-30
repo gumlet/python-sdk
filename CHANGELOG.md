@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.2](https://github.com/gumlet/python-sdk/compare/v1.7.1...v1.7.2) (2026-11-30)
+
+
+### Chores
+
+* **api:** update generated SDK content ([6d8a7bc](https://github.com/gumlet/python-sdk/commit/6d8a7bc8c3b88c9b924f545d9014c274bc181b47))
+
 ## [1.7.1](https://github.com/gumlet/python-sdk/compare/v1.7.0...v1.7.1) (2026-11-30)
 
 

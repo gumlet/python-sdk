@@ -22,8 +22,6 @@ class AllProfileTransformations(BaseModel):
 
     mp4_access: Optional[bool] = None
 
-    per_title_encoding: Optional[bool] = None
-
 
 class AllProfile(BaseModel):
     profile_id: Optional[str] = None

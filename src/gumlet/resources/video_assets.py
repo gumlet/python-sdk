@@ -90,7 +90,6 @@ class VideoAssetsResource(SyncAPIResource):
         additional_tracks: Iterable[video_asset_create_params.AdditionalTrack] | Omit = omit,
         generate_subtitles: video_asset_create_params.GenerateSubtitles | Omit = omit,
         mp4_access: bool | Omit = omit,
-        per_title_encoding: bool | Omit = omit,
         process_low_resolution_input: bool | Omit = omit,
         audio_only: bool | Omit = omit,
         enable_drm: bool | Omit = omit,
@@ -129,7 +128,6 @@ class VideoAssetsResource(SyncAPIResource):
             additional_tracks: Add additional Audio / Subtitle tracks to Gumlet for transcoding and delivery along with video asset track.
             generate_subtitles: Gumlet allows you to generate subtitles from the audio stream (use <a href='https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes'> ISO 639-1 </a> Language Codes)
             mp4_access: Creates `MP4` version for download purpose in case of `MPEG-DASH` or `HLS` delivery format. **Default: `false`**
-            per_title_encoding: Gumlet analyzes each input video on a wide range of visual aspects. Based on the analysis, it chooses a unique set of transcoding options for processing the video. This ensures that the output video is of optimal size and best quality. **Default: `true`**
             process_low_resolution_input: Currently, the minimum supported frame size is `57600` (`240x240`) pixels for `HLS/DASH` and `21025` (`145x145`) pixels for `MP4` format. However, enabling this flag will allow Gumlet to simply put your video asset into the specified delivery format without transcoding and optimization. Enabling this flag will cause any kind of specified video transformation to be ignored if you input video asset frame size is lower than the minimum supported frame size for the specified format. **Default: `false`**
             audio_only: This flag allows Gumlet to transcode and deliver audio-only in the specified format. In this case, video transformation and thumbnails/animated GIFs would not be created. **Default: `false`**
             enable_drm: Enable DRM encryption for transcoded videos. Gumlet supports Widevine and FairPlay DRMs.
@@ -180,7 +178,6 @@ class VideoAssetsResource(SyncAPIResource):
                     "additional_tracks": additional_tracks,
                     "generate_subtitles": generate_subtitles,
                     "mp4_access": mp4_access,
-                    "per_title_encoding": per_title_encoding,
                     "process_low_resolution_input": process_low_resolution_input,
                     "audio_only": audio_only,
                     "enable_drm": enable_drm,
@@ -223,7 +220,6 @@ class VideoAssetsResource(SyncAPIResource):
         additional_tracks: Iterable[video_asset_upload_params.AdditionalTrack] | Omit = omit,
         generate_subtitles: video_asset_upload_params.GenerateSubtitles | Omit = omit,
         mp4_access: bool | Omit = omit,
-        per_title_encoding: bool | Omit = omit,
         process_low_resolution_input: bool | Omit = omit,
         audio_only: bool | Omit = omit,
         enable_drm: bool | Omit = omit,
@@ -262,7 +258,6 @@ class VideoAssetsResource(SyncAPIResource):
             additional_tracks: Add additional Audio / Subtitle tracks to Gumlet for transcoding and delivery along with video asset track.
             generate_subtitles: Gumlet allows you to generate subtitles from the audio stream (use <a href='https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes'> ISO 639-1 </a> Language Codes)
             mp4_access: Creates `MP4` version for download purpose in case of `MPEG-DASH` or `HLS` delivery format. **Default: `false`**
-            per_title_encoding: Gumlet analyzes each input video on a wide range of visual aspects. Based on the analysis, it chooses a unique set of transcoding options for processing the video. This ensures that the output video is of optimal size and best quality. **Default: `true`**
             process_low_resolution_input: Currently, the minimum supported frame size is `57600` (`240x240`) pixels for `HLS/DASH` and `21025` (`145x145`) pixels for `MP4` format. However, enabling this flag will allow Gumlet to simply put your video asset into the specified delivery format without transcoding and optimization. Enabling this flag will cause any kind of specified video transformation to be ignored if you input video asset frame size is lower than the minimum supported frame size for the specified format. **Default: `false`**
             audio_only: This flag allows Gumlet to transcode and deliver audio-only in the specified format. In this case, video transformation and thumbnails/animated GIFs would not be created. **Default: `false`**
             enable_drm: Enable DRM encryption for transcoded videos. Gumlet supports Widevine and FairPlay DRMs.
@@ -310,7 +305,6 @@ class VideoAssetsResource(SyncAPIResource):
                     "additional_tracks": additional_tracks,
                     "generate_subtitles": generate_subtitles,
                     "mp4_access": mp4_access,
-                    "per_title_encoding": per_title_encoding,
                     "process_low_resolution_input": process_low_resolution_input,
                     "audio_only": audio_only,
                     "enable_drm": enable_drm,
@@ -1109,7 +1103,6 @@ class VideoAssetsResource(SyncAPIResource):
         additional_tracks: Iterable[video_asset_upload_file_params.AdditionalTrack] | Omit = omit,
         generate_subtitles: video_asset_upload_file_params.GenerateSubtitles | Omit = omit,
         mp4_access: bool | Omit = omit,
-        per_title_encoding: bool | Omit = omit,
         process_low_resolution_input: bool | Omit = omit,
         audio_only: bool | Omit = omit,
         enable_drm: bool | Omit = omit,
@@ -1149,7 +1142,6 @@ class VideoAssetsResource(SyncAPIResource):
             additional_tracks: Add additional Audio / Subtitle tracks to Gumlet for transcoding and delivery along with video asset track.
             generate_subtitles: Gumlet allows you to generate subtitles from the audio stream (use <a href='https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes'> ISO 639-1 </a> Language Codes)
             mp4_access: Creates `MP4` version for download purpose in case of `MPEG-DASH` or `HLS` delivery format. **Default: `false`**
-            per_title_encoding: Gumlet analyzes each input video on a wide range of visual aspects. Based on the analysis, it chooses a unique set of transcoding options for processing the video. This ensures that the output video is of optimal size and best quality. **Default: `true`**
             process_low_resolution_input: Currently, the minimum supported frame size is `57600` (`240x240`) pixels for `HLS/DASH` and `21025` (`145x145`) pixels for `MP4` format. However, enabling this flag will allow Gumlet to simply put your video asset into the specified delivery format without transcoding and optimization. Enabling this flag will cause any kind of specified video transformation to be ignored if you input video asset frame size is lower than the minimum supported frame size for the specified format. **Default: `false`**
             audio_only: This flag allows Gumlet to transcode and deliver audio-only in the specified format. In this case, video transformation and thumbnails/animated GIFs would not be created. **Default: `false`**
             enable_drm: Enable DRM encryption for transcoded videos. Gumlet supports Widevine and FairPlay DRMs.
@@ -1199,7 +1191,6 @@ class VideoAssetsResource(SyncAPIResource):
                     "additional_tracks": additional_tracks,
                     "generate_subtitles": generate_subtitles,
                     "mp4_access": mp4_access,
-                    "per_title_encoding": per_title_encoding,
                     "process_low_resolution_input": process_low_resolution_input,
                     "audio_only": audio_only,
                     "enable_drm": enable_drm,
@@ -1320,7 +1311,6 @@ class AsyncVideoAssetsResource(AsyncAPIResource):
         additional_tracks: Iterable[video_asset_create_params.AdditionalTrack] | Omit = omit,
         generate_subtitles: video_asset_create_params.GenerateSubtitles | Omit = omit,
         mp4_access: bool | Omit = omit,
-        per_title_encoding: bool | Omit = omit,
         process_low_resolution_input: bool | Omit = omit,
         audio_only: bool | Omit = omit,
         enable_drm: bool | Omit = omit,
@@ -1359,7 +1349,6 @@ class AsyncVideoAssetsResource(AsyncAPIResource):
             additional_tracks: Add additional Audio / Subtitle tracks to Gumlet for transcoding and delivery along with video asset track.
             generate_subtitles: Gumlet allows you to generate subtitles from the audio stream (use <a href='https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes'> ISO 639-1 </a> Language Codes)
             mp4_access: Creates `MP4` version for download purpose in case of `MPEG-DASH` or `HLS` delivery format. **Default: `false`**
-            per_title_encoding: Gumlet analyzes each input video on a wide range of visual aspects. Based on the analysis, it chooses a unique set of transcoding options for processing the video. This ensures that the output video is of optimal size and best quality. **Default: `true`**
             process_low_resolution_input: Currently, the minimum supported frame size is `57600` (`240x240`) pixels for `HLS/DASH` and `21025` (`145x145`) pixels for `MP4` format. However, enabling this flag will allow Gumlet to simply put your video asset into the specified delivery format without transcoding and optimization. Enabling this flag will cause any kind of specified video transformation to be ignored if you input video asset frame size is lower than the minimum supported frame size for the specified format. **Default: `false`**
             audio_only: This flag allows Gumlet to transcode and deliver audio-only in the specified format. In this case, video transformation and thumbnails/animated GIFs would not be created. **Default: `false`**
             enable_drm: Enable DRM encryption for transcoded videos. Gumlet supports Widevine and FairPlay DRMs.
@@ -1410,7 +1399,6 @@ class AsyncVideoAssetsResource(AsyncAPIResource):
                     "additional_tracks": additional_tracks,
                     "generate_subtitles": generate_subtitles,
                     "mp4_access": mp4_access,
-                    "per_title_encoding": per_title_encoding,
                     "process_low_resolution_input": process_low_resolution_input,
                     "audio_only": audio_only,
                     "enable_drm": enable_drm,
@@ -1453,7 +1441,6 @@ class AsyncVideoAssetsResource(AsyncAPIResource):
         additional_tracks: Iterable[video_asset_upload_params.AdditionalTrack] | Omit = omit,
         generate_subtitles: video_asset_upload_params.GenerateSubtitles | Omit = omit,
         mp4_access: bool | Omit = omit,
-        per_title_encoding: bool | Omit = omit,
         process_low_resolution_input: bool | Omit = omit,
         audio_only: bool | Omit = omit,
         enable_drm: bool | Omit = omit,
@@ -1492,7 +1479,6 @@ class AsyncVideoAssetsResource(AsyncAPIResource):
             additional_tracks: Add additional Audio / Subtitle tracks to Gumlet for transcoding and delivery along with video asset track.
             generate_subtitles: Gumlet allows you to generate subtitles from the audio stream (use <a href='https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes'> ISO 639-1 </a> Language Codes)
             mp4_access: Creates `MP4` version for download purpose in case of `MPEG-DASH` or `HLS` delivery format. **Default: `false`**
-            per_title_encoding: Gumlet analyzes each input video on a wide range of visual aspects. Based on the analysis, it chooses a unique set of transcoding options for processing the video. This ensures that the output video is of optimal size and best quality. **Default: `true`**
             process_low_resolution_input: Currently, the minimum supported frame size is `57600` (`240x240`) pixels for `HLS/DASH` and `21025` (`145x145`) pixels for `MP4` format. However, enabling this flag will allow Gumlet to simply put your video asset into the specified delivery format without transcoding and optimization. Enabling this flag will cause any kind of specified video transformation to be ignored if you input video asset frame size is lower than the minimum supported frame size for the specified format. **Default: `false`**
             audio_only: This flag allows Gumlet to transcode and deliver audio-only in the specified format. In this case, video transformation and thumbnails/animated GIFs would not be created. **Default: `false`**
             enable_drm: Enable DRM encryption for transcoded videos. Gumlet supports Widevine and FairPlay DRMs.
@@ -1540,7 +1526,6 @@ class AsyncVideoAssetsResource(AsyncAPIResource):
                     "additional_tracks": additional_tracks,
                     "generate_subtitles": generate_subtitles,
                     "mp4_access": mp4_access,
-                    "per_title_encoding": per_title_encoding,
                     "process_low_resolution_input": process_low_resolution_input,
                     "audio_only": audio_only,
                     "enable_drm": enable_drm,
@@ -2339,7 +2324,6 @@ class AsyncVideoAssetsResource(AsyncAPIResource):
         additional_tracks: Iterable[video_asset_upload_file_params.AdditionalTrack] | Omit = omit,
         generate_subtitles: video_asset_upload_file_params.GenerateSubtitles | Omit = omit,
         mp4_access: bool | Omit = omit,
-        per_title_encoding: bool | Omit = omit,
         process_low_resolution_input: bool | Omit = omit,
         audio_only: bool | Omit = omit,
         enable_drm: bool | Omit = omit,
@@ -2379,7 +2363,6 @@ class AsyncVideoAssetsResource(AsyncAPIResource):
             additional_tracks: Add additional Audio / Subtitle tracks to Gumlet for transcoding and delivery along with video asset track.
             generate_subtitles: Gumlet allows you to generate subtitles from the audio stream (use <a href='https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes'> ISO 639-1 </a> Language Codes)
             mp4_access: Creates `MP4` version for download purpose in case of `MPEG-DASH` or `HLS` delivery format. **Default: `false`**
-            per_title_encoding: Gumlet analyzes each input video on a wide range of visual aspects. Based on the analysis, it chooses a unique set of transcoding options for processing the video. This ensures that the output video is of optimal size and best quality. **Default: `true`**
             process_low_resolution_input: Currently, the minimum supported frame size is `57600` (`240x240`) pixels for `HLS/DASH` and `21025` (`145x145`) pixels for `MP4` format. However, enabling this flag will allow Gumlet to simply put your video asset into the specified delivery format without transcoding and optimization. Enabling this flag will cause any kind of specified video transformation to be ignored if you input video asset frame size is lower than the minimum supported frame size for the specified format. **Default: `false`**
             audio_only: This flag allows Gumlet to transcode and deliver audio-only in the specified format. In this case, video transformation and thumbnails/animated GIFs would not be created. **Default: `false`**
             enable_drm: Enable DRM encryption for transcoded videos. Gumlet supports Widevine and FairPlay DRMs.
@@ -2429,7 +2412,6 @@ class AsyncVideoAssetsResource(AsyncAPIResource):
                     "additional_tracks": additional_tracks,
                     "generate_subtitles": generate_subtitles,
                     "mp4_access": mp4_access,
-                    "per_title_encoding": per_title_encoding,
                     "process_low_resolution_input": process_low_resolution_input,
                     "audio_only": audio_only,
                     "enable_drm": enable_drm,

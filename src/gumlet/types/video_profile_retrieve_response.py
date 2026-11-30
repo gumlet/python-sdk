@@ -22,8 +22,6 @@ class Transformations(BaseModel):
 
     mp4_access: Optional[bool] = None
 
-    per_title_encoding: Optional[bool] = None
-
     resolution: Optional[str] = None
 
     generate_chapters: Optional[bool] = None

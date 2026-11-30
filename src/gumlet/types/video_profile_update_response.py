@@ -24,8 +24,6 @@ class Transformations(BaseModel):
 
     mp4_access: Optional[bool] = None
 
-    per_title_encoding: Optional[bool] = None
-
 
 class VideoProfileUpdateResponse(BaseModel):
     profile_id: Optional[str] = None

@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.7.1](https://github.com/gumlet/python-sdk/compare/v1.7.0...v1.7.1) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 7 breaking changes to the SDK surface.
+    - response-shape GET video/profiles→.all_profiles[].transformations.per_title_encoding — field only in before (breaking: the new snapshot no longer has it)
+    - response-shape GET video/profiles/{p}→.transformations.per_title_encoding — field only in before (breaking: the new snapshot no longer has it)
+    - request-shape POST video/assets.per_title_encoding — field only in before (breaking: the new snapshot no longer has it)
+    - request-shape POST video/assets/upload.per_title_encoding — field only in before (breaking: the new snapshot no longer has it)
+    - request-shape POST video/profiles.per_title_encoding — field only in before (breaking: the new snapshot no longer has it)
+    - response-shape POST video/profiles/{p}→.transformations.per_title_encoding — field only in before (breaking: the new snapshot no longer has it)
+    - request-shape POST video/profiles/{p}.per_title_encoding — field only in before (breaking: the new snapshot no longer has it)
+
+### Features
+
+* **api:** update SDK surface (7 changes) ([6c90840](https://github.com/gumlet/python-sdk/commit/6c90840a723e346b92689d02d1ea576919e7476b))
+
+
+### Chores
+
+* **api:** update generated SDK content ([e7e04c0](https://github.com/gumlet/python-sdk/commit/e7e04c01432600eb3ddff9e58170d92b397c5dc0))
+* release 1.7.1 ([888639e](https://github.com/gumlet/python-sdk/commit/888639efc95d4126f68588901d32afd567d53155))
+
 ## [1.7.0](https://github.com/gumlet/python-sdk/compare/v1.6.2...v1.7.0) (2026-11-27)
 
 

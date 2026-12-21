@@ -19,6 +19,7 @@ from ._types import (
     Transport,
     ProxiesTypes,
     RequestOptions,
+    AuthTokenProvider,
     not_given,
 )
 from ._utils import is_given, is_mapping_t, get_async_library
@@ -26,7 +27,6 @@ from ._compat import cached_property
 from ._exceptions import APIStatusError, GumletError
 from ._models import SecurityOptions
 from ._base_client import (
-    DEFAULT_MAX_RETRIES,
     AuthLocations,
     SchemeCredentials,
     SyncAPIClient,
@@ -96,22 +96,26 @@ __all__ = ["Gumlet", "AsyncGumlet", "Client", "AsyncClient", "Timeout", "Transpo
 
 class Gumlet(SyncAPIClient):
     # client options
-    api_key: str
+    _api_key_credential: str | AuthTokenProvider
     webhook_secret: str | None
 
     def __init__(
         self,
         *,
-        api_key: str | None = None,
+        api_key: str | AuthTokenProvider | None = None,
         webhook_secret: str | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
-        max_retries: int = DEFAULT_MAX_RETRIES,
+        max_retries: int | NotGiven = not_given,
         default_headers: Mapping[str, str | Omit] | None = None,
         default_query: Mapping[str, object] | None = None,
         # Configure a custom httpx client.
         # We provide a `DefaultHttpxClient` class that you can pass to retain the default values we use for `limits` & `timeout`.
         # The SDK follows redirects itself, whatever the client's `follow_redirects` says.
+        # `send` is called with `stream=True` and returns a response whose body is not read yet: a `send` override
+        # that reads `.text` or `.json()` fails every request with an `APIConnectionError` caused by
+        # `httpx.ResponseNotRead`. To log or inspect traffic, pass
+        # `event_hooks={"response": [...]}` and read only the status and headers there.
         # See the [httpx documentation](https://www.python-httpx.org/api/#client) for more details.
         http_client: httpx.Client | None = None,
         # Enable or disable schema validation for data returned by the API.
@@ -136,7 +140,7 @@ class Gumlet(SyncAPIClient):
             raise GumletError(
                 "The api_key client option must be set either by passing api_key to the client or by setting the API_KEY environment variable"
             )
-        self.api_key = api_key
+        self._api_key_credential = api_key
         if webhook_secret is None:
             webhook_secret = os.environ.get("GUMLET_WEBHOOK_SECRET")
         self.webhook_secret = webhook_secret
@@ -325,6 +329,22 @@ class Gumlet(SyncAPIClient):
         return Querystring(array_format="comma")
 
     @property
+    def api_key(self) -> str:
+        """The `api_key` credential: the string given, or what its token provider returns now."""
+        value = self._resolve_credential("api_key", self._api_key_credential)
+        if value is None:
+            raise TypeError("The `api_key` token provider returned None")
+        return value
+
+    @api_key.setter
+    def api_key(self, value: str | AuthTokenProvider) -> None:
+        self._api_key_credential = value
+
+    @api_key.deleter
+    def api_key(self) -> None:
+        del self._api_key_credential
+
+    @property
     @override
     def auth_headers(self) -> dict[str, str]:
         return {
@@ -359,7 +379,7 @@ class Gumlet(SyncAPIClient):
 
     @property
     def _api_key_header_auth(self) -> dict[str, str]:
-        value = self.api_key
+        value = self._resolve_credential("api_key", self._api_key_credential)
         if value is None:
             return {}
         return {"Authorization": f"Bearer {value}"}
@@ -390,7 +410,7 @@ class Gumlet(SyncAPIClient):
     def copy(
         self,
         *,
-        api_key: str | None = None,
+        api_key: str | AuthTokenProvider | None = None,
         webhook_secret: str | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
@@ -420,12 +440,14 @@ class Gumlet(SyncAPIClient):
             params = set_default_query
         http_client = http_client or self._client
         return self.__class__(
-            api_key=api_key or self.api_key,
+            api_key=api_key or self._api_key_credential,
             webhook_secret=webhook_secret or self.webhook_secret,
             base_url=base_url or self.base_url,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
             http_client=http_client,
-            max_retries=max_retries if is_given(max_retries) else self.max_retries,
+            max_retries=max_retries
+            if is_given(max_retries)
+            else (self.max_retries if self._max_retries_given else not_given),
             default_headers=headers,
             default_query=params,
             _strict_response_validation=self._strict_response_validation,
@@ -457,22 +479,26 @@ class Gumlet(SyncAPIClient):
 
 class AsyncGumlet(AsyncAPIClient):
     # client options
-    api_key: str
+    _api_key_credential: str | AuthTokenProvider
     webhook_secret: str | None
 
     def __init__(
         self,
         *,
-        api_key: str | None = None,
+        api_key: str | AuthTokenProvider | None = None,
         webhook_secret: str | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
-        max_retries: int = DEFAULT_MAX_RETRIES,
+        max_retries: int | NotGiven = not_given,
         default_headers: Mapping[str, str | Omit] | None = None,
         default_query: Mapping[str, object] | None = None,
         # Configure a custom httpx client.
         # We provide a `DefaultAsyncHttpxClient` class that you can pass to retain the default values we use for `limits` & `timeout`.
         # The SDK follows redirects itself, whatever the client's `follow_redirects` says.
+        # `send` is called with `stream=True` and returns a response whose body is not read yet: a `send` override
+        # that reads `.text` or `.json()` fails every request with an `APIConnectionError` caused by
+        # `httpx.ResponseNotRead`. To log or inspect traffic, pass
+        # `event_hooks={"response": [...]}` and read only the status and headers there.
         # See the [httpx documentation](https://www.python-httpx.org/api/#asyncclient) for more details.
         http_client: httpx.AsyncClient | None = None,
         # Enable or disable schema validation for data returned by the API.
@@ -497,7 +523,7 @@ class AsyncGumlet(AsyncAPIClient):
             raise GumletError(
                 "The api_key client option must be set either by passing api_key to the client or by setting the API_KEY environment variable"
             )
-        self.api_key = api_key
+        self._api_key_credential = api_key
         if webhook_secret is None:
             webhook_secret = os.environ.get("GUMLET_WEBHOOK_SECRET")
         self.webhook_secret = webhook_secret
@@ -686,6 +712,22 @@ class AsyncGumlet(AsyncAPIClient):
         return Querystring(array_format="comma")
 
     @property
+    def api_key(self) -> str:
+        """The `api_key` credential: the string given, or what its token provider returns now."""
+        value = self._resolve_credential("api_key", self._api_key_credential)
+        if value is None:
+            raise TypeError("The `api_key` token provider returned None")
+        return value
+
+    @api_key.setter
+    def api_key(self, value: str | AuthTokenProvider) -> None:
+        self._api_key_credential = value
+
+    @api_key.deleter
+    def api_key(self) -> None:
+        del self._api_key_credential
+
+    @property
     @override
     def auth_headers(self) -> dict[str, str]:
         return {
@@ -720,7 +762,7 @@ class AsyncGumlet(AsyncAPIClient):
 
     @property
     def _api_key_header_auth(self) -> dict[str, str]:
-        value = self.api_key
+        value = self._resolve_credential("api_key", self._api_key_credential)
         if value is None:
             return {}
         return {"Authorization": f"Bearer {value}"}
@@ -751,7 +793,7 @@ class AsyncGumlet(AsyncAPIClient):
     def copy(
         self,
         *,
-        api_key: str | None = None,
+        api_key: str | AuthTokenProvider | None = None,
         webhook_secret: str | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
@@ -781,12 +823,14 @@ class AsyncGumlet(AsyncAPIClient):
             params = set_default_query
         http_client = http_client or self._client
         return self.__class__(
-            api_key=api_key or self.api_key,
+            api_key=api_key or self._api_key_credential,
             webhook_secret=webhook_secret or self.webhook_secret,
             base_url=base_url or self.base_url,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
             http_client=http_client,
-            max_retries=max_retries if is_given(max_retries) else self.max_retries,
+            max_retries=max_retries
+            if is_given(max_retries)
+            else (self.max_retries if self._max_retries_given else not_given),
             default_headers=headers,
             default_query=params,
             _strict_response_validation=self._strict_response_validation,

@@ -22,7 +22,11 @@ __all__ = [
 
 class VideoAssetUploadParams(TypedDict, total=False):
     collection_id: str
-    """Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility."""
+    """
+    Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility.
+    
+    Deprecated.
+    """
 
     profile_id: str
     """Provide `profile_id` of the previously created video profile. This parameter will override all the parameters (except `input` and `workspace_id`) from the video profile."""

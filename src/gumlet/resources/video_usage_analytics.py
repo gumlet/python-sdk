@@ -62,6 +62,7 @@ class VideoUsageAnalyticsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoUsageAnalyticRetrieveResponse:
         """
@@ -82,6 +83,7 @@ class VideoUsageAnalyticsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -121,6 +123,7 @@ class VideoUsageAnalyticsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoUsageAnalyticRetrieveResponse,
@@ -141,6 +144,7 @@ class VideoUsageAnalyticsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> VideoUsageAnalyticTopAssetsResponse:
         """
         This endpoint lists top streamed assets in a video collection
@@ -156,6 +160,7 @@ class VideoUsageAnalyticsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             VideoUsageAnalyticTopAssetsResponse: 200
@@ -177,6 +182,7 @@ class VideoUsageAnalyticsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {
                         "start_at": start_at,
@@ -229,6 +235,7 @@ class AsyncVideoUsageAnalyticsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoUsageAnalyticRetrieveResponse:
         """
@@ -249,6 +256,7 @@ class AsyncVideoUsageAnalyticsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -288,6 +296,7 @@ class AsyncVideoUsageAnalyticsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoUsageAnalyticRetrieveResponse,
@@ -308,6 +317,7 @@ class AsyncVideoUsageAnalyticsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> VideoUsageAnalyticTopAssetsResponse:
         """
         This endpoint lists top streamed assets in a video collection
@@ -323,6 +333,7 @@ class AsyncVideoUsageAnalyticsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             VideoUsageAnalyticTopAssetsResponse: 200
@@ -344,6 +355,7 @@ class AsyncVideoUsageAnalyticsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {
                         "start_at": start_at,

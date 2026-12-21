@@ -13,7 +13,11 @@ class VideoAssetTagManyParams(TypedDict, total=False):
     """List of asset ids to update the tags for."""
 
     source_id: str
-    """Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility."""
+    """
+    Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility.
+    
+    Deprecated.
+    """
 
     add_tags: Required[SequenceNotStr[str]]
     """List of tags to add to given assets."""

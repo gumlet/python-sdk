@@ -130,6 +130,7 @@ class Output(BaseModel):
 
 class InputChapter(BaseModel):
     end_time: Optional[int] = FieldInfo(alias="endTime", default=None)
+    """Deprecated."""
 
     label: Optional[str] = None
 

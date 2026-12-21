@@ -33,10 +33,18 @@ class VideoUsageAnalyticRetrieveParams(TypedDict, total=False):
     filters: Filters
 
     top_assets_count: str
-    """Deprecated. Use `page_size` instead."""
+    """
+    Deprecated. Use `page_size` instead.
+    
+    Deprecated.
+    """
 
     top_assets_page: str
-    """Deprecated. Use `page_number` instead."""
+    """
+    Deprecated. Use `page_number` instead.
+    
+    Deprecated.
+    """
 
     group_by: Literal["hourly", "daily", "monthly"]
     """Group by hourly, daily or monthly. If you don't specify anything it's `hourly` by default."""
@@ -50,10 +58,18 @@ class VideoUsageAnalyticRetrieveParams(TypedDict, total=False):
 
 class Filters(TypedDict, total=False):
     collection_id: str
-    """Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility."""
+    """
+    Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility.
+    
+    Deprecated.
+    """
 
     source_id: str
-    """Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility."""
+    """
+    Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility.
+    
+    Deprecated.
+    """
 
     workspace_id: str
     """Gumlet video workspace ID. Preferred over deprecated `collection_id` / `source_id` (same ID)."""

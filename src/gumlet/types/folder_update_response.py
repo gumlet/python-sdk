@@ -7,22 +7,26 @@ from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
 
-__all__ = ["FolderUpdateResponse", "FolderUpdateResponse2"]
+__all__ = ["FolderUpdateResponse", "UnionMember0", "UnionMember1"]
 
 
-class FolderUpdateResponse2(BaseModel):
+class UnionMember1(BaseModel):
     message: Optional[str] = None
 
     moved_count: Optional[int] = FieldInfo(alias="movedCount", default=None)
 
 
-class FolderUpdateResponse(BaseModel):
+class UnionMember0(BaseModel):
     id: Optional[str] = None
 
     name: Optional[str] = None
 
     video_source_id: Optional[str] = None
-    """Deprecated. Use `workspace_id` instead. Still returned for backwards compatibility."""
+    """
+    Deprecated. Use `workspace_id` instead. Still returned for backwards compatibility.
+    
+    Deprecated.
+    """
 
     parent_id: Optional[str] = None
 
@@ -46,4 +50,4 @@ class FolderUpdateResponse(BaseModel):
     """Workspace ID"""
 
 
-FolderUpdateResponse: TypeAlias = Union[FolderUpdateResponse, FolderUpdateResponse2]
+FolderUpdateResponse: TypeAlias = Union[UnionMember0, UnionMember1]

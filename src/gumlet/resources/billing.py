@@ -44,6 +44,7 @@ class BillingResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> BillingListInvoicesResponse:
         """
         List all invoices that are generated so far.
@@ -55,6 +56,7 @@ class BillingResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             BillingListInvoicesResponse: Successful response
@@ -73,6 +75,7 @@ class BillingResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"page_size": page_size, "last_id": last_id}, billing_list_invoices_params.BillingListInvoicesParams
                 ),
@@ -89,6 +92,7 @@ class BillingResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> BillingFetchDetailsResponse:
         """
         Get billing details for this organization.
@@ -98,6 +102,7 @@ class BillingResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             BillingFetchDetailsResponse: Successful response
@@ -110,7 +115,11 @@ class BillingResource(SyncAPIResource):
         return self._get(
             "/mixed/billing/details",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=BillingFetchDetailsResponse,
         )
@@ -131,6 +140,7 @@ class BillingResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> BillingUpdateDetailsResponse:
         """
@@ -148,6 +158,7 @@ class BillingResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -186,6 +197,7 @@ class BillingResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=BillingUpdateDetailsResponse,
@@ -200,6 +212,7 @@ class BillingResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> BillingFetchUpcomingInvoiceResponse:
         """
         Get details about upcoming invoice.
@@ -209,6 +222,7 @@ class BillingResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             BillingFetchUpcomingInvoiceResponse: Successful response
@@ -221,7 +235,11 @@ class BillingResource(SyncAPIResource):
         return self._get(
             "/mixed/billing/invoice/upcoming",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=BillingFetchUpcomingInvoiceResponse,
         )
@@ -247,6 +265,7 @@ class AsyncBillingResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> BillingListInvoicesResponse:
         """
         List all invoices that are generated so far.
@@ -258,6 +277,7 @@ class AsyncBillingResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             BillingListInvoicesResponse: Successful response
@@ -276,6 +296,7 @@ class AsyncBillingResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"page_size": page_size, "last_id": last_id}, billing_list_invoices_params.BillingListInvoicesParams
                 ),
@@ -292,6 +313,7 @@ class AsyncBillingResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> BillingFetchDetailsResponse:
         """
         Get billing details for this organization.
@@ -301,6 +323,7 @@ class AsyncBillingResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             BillingFetchDetailsResponse: Successful response
@@ -313,7 +336,11 @@ class AsyncBillingResource(AsyncAPIResource):
         return await self._get(
             "/mixed/billing/details",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=BillingFetchDetailsResponse,
         )
@@ -334,6 +361,7 @@ class AsyncBillingResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> BillingUpdateDetailsResponse:
         """
@@ -351,6 +379,7 @@ class AsyncBillingResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -389,6 +418,7 @@ class AsyncBillingResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=BillingUpdateDetailsResponse,
@@ -403,6 +433,7 @@ class AsyncBillingResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> BillingFetchUpcomingInvoiceResponse:
         """
         Get details about upcoming invoice.
@@ -412,6 +443,7 @@ class AsyncBillingResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             BillingFetchUpcomingInvoiceResponse: Successful response
@@ -424,7 +456,11 @@ class AsyncBillingResource(AsyncAPIResource):
         return await self._get(
             "/mixed/billing/invoice/upcoming",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=BillingFetchUpcomingInvoiceResponse,
         )

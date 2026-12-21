@@ -721,7 +721,9 @@ Get all playlists for given workspace
 | Response | [`VideoPlaylistListAllResponse`](./src/gumlet/types/video_playlist_list_all_response.py) |
 
 ```python
-video_playlist = client.video_playlists.list_all()
+video_playlist = client.video_playlists.list_all(
+    workspace_id="workspace_id",
+)
 ```
 
 ### Add asset to playlist

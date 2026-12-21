@@ -19,7 +19,9 @@ class TestVideoPlaylists:
 
     @smoke_case("videoPlaylists.listAll:required", operation="listAll", path="/video/playlist")
     def test_method_list_all(self) -> None:
-        video_playlist = client.video_playlists.list_all()
+        video_playlist = client.video_playlists.list_all(
+            workspace_id="workspace_id",
+        )
 
     @smoke_case("videoPlaylists.listAll:all", operation="listAll", path="/video/playlist")
     def test_method_list_all_with_all_params(self) -> None:

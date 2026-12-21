@@ -45,6 +45,7 @@ class LiveStreamAnalyticsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> LiveStreamAnalyticUsageResponse:
         """
@@ -58,6 +59,7 @@ class LiveStreamAnalyticsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -88,6 +90,7 @@ class LiveStreamAnalyticsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=LiveStreamAnalyticUsageResponse,
@@ -115,6 +118,7 @@ class AsyncLiveStreamAnalyticsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> LiveStreamAnalyticUsageResponse:
         """
@@ -128,6 +132,7 @@ class AsyncLiveStreamAnalyticsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -158,6 +163,7 @@ class AsyncLiveStreamAnalyticsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=LiveStreamAnalyticUsageResponse,

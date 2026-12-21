@@ -16,7 +16,11 @@ class FolderCreateResponse(BaseModel):
     """Folder name"""
 
     video_source_id: Optional[str] = None
-    """Deprecated. Use `workspace_id` instead. Still returned for backwards compatibility."""
+    """
+    Deprecated. Use `workspace_id` instead. Still returned for backwards compatibility.
+    
+    Deprecated.
+    """
 
     parent_id: Optional[str] = None
     """Parent folder ID"""

@@ -15,7 +15,11 @@ class GlobalSearchSearchParams(TypedDict, total=False):
     """Gumlet video workspace ID. Preferred. Provide `workspace_id`, or deprecated `collection_id` / `source_id` (same ID)."""
 
     collection_id: str
-    """Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility."""
+    """
+    Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility.
+    
+    Deprecated.
+    """
 
     size: int
     """Number of results to return"""

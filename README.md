@@ -2,7 +2,7 @@
 
 This library provides convenient access to the Gumlet REST API from Python.
 
-The full API of this library can be found in [api.md](./api.md).
+The full API of this library can be found in [api.md](https://github.com/gumlet/python-sdk/blob/main/api.md).
 
 <br />
 
@@ -10,15 +10,16 @@ The full API of this library can be found in [api.md](./api.md).
 
 - [Installation](#installation)
 - [Usage](#usage)
-- [API Reference](./api.md)
+- [API Reference](https://github.com/gumlet/python-sdk/blob/main/api.md)
 - [Async](#async)
-- [File uploads](#file-uploads)
 - [Authentication](#authentication)
+- [File uploads](#file-uploads)
 - [Errors](#errors)
 - [Client Options](#client-options)
 - [Retries and Timeouts](#retries-and-timeouts)
 - [Webhooks](#webhooks)
-- [Helpers](#helpers)
+- [Raw responses](#raw-responses)
+- [Undocumented requests](#undocumented-requests)
 - [Logging](#logging)
 - [Requirements](#requirements)
 
@@ -56,7 +57,7 @@ print(video_asset)
 
 The examples in the following sections assume a `client` configured as shown above.
 
-See the [API reference](./api.md) for every available operation.
+See the [API reference](https://github.com/gumlet/python-sdk/blob/main/api.md) for every available operation.
 
 <br />
 
@@ -84,11 +85,39 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
+The async client sends requests through httpx by default. To use aiohttp instead, install the `aiohttp` extra (`pip install 'gumlet[aiohttp]'`, quoted because shells such as zsh expand the brackets) and pass `http_client=DefaultAioHttpClient()` (`from gumlet import DefaultAioHttpClient`) to `AsyncGumlet`.
+
+<br />
+
+## Authentication
+
+Pass credentials to the generated client constructor. Environment variables are read automatically when supported by the target runtime.
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `api_key` | `str \| AuthTokenProvider \| None` | - | Credential for the API_KEY scheme. Defaults to API_KEY. |
+
+Declared schemes:
+
+- `API_KEY` bearer token
+
 <br />
 
 ## File uploads
 
+A file parameter takes `bytes`, a binary file object such as `open(path, "rb")`, a `pathlib.Path`, or a `(filename, contents, content_type)` tuple that names the part and its media type. `gumlet.file_from_path(path)` reads a file into a `(filename, contents)` tuple. The async client reads a `pathlib.Path` without blocking the event loop.
+
+```python
+channel_viewer = client.channel_viewers.invite_csv(
+    video_workspace_id="videoWorkspaceId",
+    viewers_csv=b"viewers.csv",
+    idempotency_key="",
+)
+```
+
 Some methods upload a file to a pre-signed URL the API returns, usually on another host, then confirm the upload where the API asks for that. The upload goes out on a short-lived HTTP client of its own, carrying only the file, its content type and the headers the API named for it: none of the client's credentials, default headers, default query or cookies, and none of the `auth`, headers, cookies, params or event hooks of a custom `http_client`. The client's retries and timeout apply. The upload URL must be `https:` (plain `http:` only to this machine), and a redirect from the upload host is refused rather than followed.
+
+A file you pass as a path, or as a file opened with `open(path, "rb")`, is sent from the disk as the upload goes out rather than read into memory first, from where an open file stands to its end, and a retry reads it again. Its size and modification time are taken when the call starts, and the upload stops with an error rather than send other bytes when either has changed, or the file was replaced, before it has all gone out. Only a plain file object streams: a subclass, or a wrapper such as `gzip.GzipFile`, is read whole, and so is an empty file or a pseudo-file such as one under `/proc` or `/sys`, whose stated size is not what it holds. `bytes`, a pipe, standard input and any other file-like object are read into memory once, before the first request.
 
 Without an `http_client`, the upload goes out on httpx's defaults: it takes its proxy and CA settings from the environment (`HTTPS_PROXY`, `SSL_CERT_FILE` and the like) when it is sent. With one you pass, the upload uses that client's proxy and TLS settings — `proxy=`, `mounts=`, `verify=` (`verify=False` included) and `cert=`, so a corporate proxy or a private CA works for uploads too, and a client certificate is presented to the upload host — when the transport the client would send the upload URL through is httpx's own `httpx.HTTPTransport` (`httpx.AsyncHTTPTransport` on the async client). Any other transport class, such as a subclass of your own, sends the request itself and could add headers, credentials or cookies, so with one the upload falls back to httpx's defaults as if no `http_client` were passed. So does an httpx transport bound to a Unix socket (`uds=`).
 
@@ -99,20 +128,6 @@ When your proxy or TLS setup lives only in a transport class of your own, opt th
 The same goes the other way: an `http_client` that trusts only a private CA, or whose proxy reaches only the API, applies that to the upload host too. Mount the transport the upload host needs, such as `mounts={"https://uploads.example.com": httpx.HTTPTransport()}` (`httpx.AsyncHTTPTransport()` on the async client) for httpx's default CA bundle and no proxy, and the upload uses that mount.
 
 A transport the upload borrows this way is used as the client built it. Its proxy routing and its trusted CAs are the ones the client settled on when it was created, environment variables included, as for its API calls, so a change to `HTTPS_PROXY`, `NO_PROXY`, `SSL_CERT_FILE` or `SSL_CERT_DIR` after that does not reach the upload. The upload also takes a connection from the client's pool, so it counts against the client's `limits` and, when the pool is full, waits for a free connection within its timeout like any other request. The timeout counts time without progress while the file goes out, but once the operating system has accepted the last of it, the wait for the upload host's answer is a single read. On a slow link that read can include the seconds the system still needs to send what it buffered, so keep an upload's timeout well above a few seconds.
-
-<br />
-
-## Authentication
-
-Pass credentials to the generated client constructor. Environment variables are read automatically when supported by the target runtime.
-
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `api_key` | `str \| None` | - | Credential for the API_KEY scheme. Defaults to API_KEY. |
-
-Declared schemes:
-
-- `API_KEY` bearer token
 
 <br />
 
@@ -155,7 +170,7 @@ client = Gumlet(
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `api_key` | `str \| None` | `os.environ.get("API_KEY")` | Credential for the API_KEY scheme. |
+| `api_key` | `str \| AuthTokenProvider \| None` | `os.environ.get("API_KEY")` | Credential for the API_KEY scheme. |
 | `base_url` | `str \| httpx.URL \| None` | - | Override the default API base URL. |
 | `timeout` | `float \| Timeout \| None` | `60.0` | Maximum time in seconds to wait for a response before aborting a request. |
 | `max_retries` | `int` | `2` | Number of retries for temporary failures. |
@@ -190,10 +205,42 @@ The same resource also has:
 
 <br />
 
-## Helpers
+## Raw responses
 
-- Use `client.with_raw_response.<resource>.<method>(...)` to access the raw `httpx.Response` and parse it yourself.
-- Use `client.with_streaming_response.<resource>.<method>(...)` to stream a response body without buffering it.
+Prefix a call with `with_raw_response` to get the HTTP response alongside the parsed value. Its `parse()` returns what the ordinary call would have returned:
+
+```python
+response = client.with_raw_response.video_assets.create(
+    input="http://devimages.apple.com/iphone/samples/bipbop/bipbopall.m3u8",
+    format="ABR",
+    title="Example Title",
+    workspace_id="<your workspace id>",
+    idempotency_key="",
+)
+print(response.status_code, response.headers)
+video_asset = response.parse()
+```
+
+`with_streaming_response` returns the same response without reading its body first. Use it as a context manager, and read the body with `read()`, `iter_bytes()` or `parse()` inside the block.
+
+<br />
+
+## Undocumented requests
+
+Every generated method takes `extra_headers`, `extra_query` and `extra_body`, which add headers, query parameters and body properties the document does not describe; values given there win over the method’s own. For an endpoint the SDK has no method for, call the client’s `get`, `post`, `put`, `patch` or `delete` with a path relative to the base URL and the type to parse the response into:
+
+```python
+import httpx
+
+response = client.post(
+    "/undocumented/endpoint",
+    cast_to=httpx.Response,
+    body={"name": "value"},
+)
+print(response.headers)
+```
+
+These calls go through the client’s authentication, retries and timeouts like any generated method. `cast_to=httpx.Response` returns the response unparsed; a model class from this package parses the body into it.
 
 <br />
 

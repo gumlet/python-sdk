@@ -3,6 +3,8 @@
 # Smoke tests for one part of the client; see tests/smoke_support.py for how to run them.
 from __future__ import annotations
 
+import pytest
+
 from tests.smoke_support import client, smoke_case
 
 
@@ -137,11 +139,12 @@ class TestImageSources:
 
     @smoke_case("imageSources.purgeCache:single", operation="purgeCache", path="/purge/{subdomain}")
     def test_method_purge_cache(self) -> None:
-        image_source = client.image_sources.purge_cache(
-            subdomain="subdomain",
-            paths=["image.jpeg", "image2.png"],
-            idempotency_key="",
-        )
+        with pytest.warns(DeprecationWarning):
+            image_source = client.image_sources.purge_cache(
+                subdomain="subdomain",
+                paths=["image.jpeg", "image2.png"],
+                idempotency_key="",
+            )
 
     @smoke_case("imageSources.purge:single", operation="purge", path="/image/purge/{source_id}")
     def test_method_purge(self) -> None:

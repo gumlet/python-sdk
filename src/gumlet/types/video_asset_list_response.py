@@ -93,7 +93,11 @@ class AllAsset(BaseModel):
     tag: Optional[str] = None
 
     source_id: Optional[str] = None
-    """Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility."""
+    """
+    Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility.
+    
+    Deprecated.
+    """
 
     input: Optional[AllAssetInput] = None
 

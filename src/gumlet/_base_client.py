@@ -15,6 +15,8 @@ import email.utils
 from urllib.parse import urlencode
 from types import TracebackType
 from random import random
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import field, dataclass
 from typing import (
     TYPE_CHECKING,
@@ -22,13 +24,16 @@ from typing import (
     Dict,
     List,
     Type,
+    Tuple,
     Union,
+    FrozenSet,
     Generic,
     Mapping,
     TypeVar,
     Iterable,
     Iterator,
     Optional,
+    Sequence,
     Generator,
     AsyncIterator,
     cast,
@@ -56,6 +61,7 @@ from ._types import (
     ResponseT,
     AnyMapping,
     PostParser,
+    AuthTokenProvider,
     BinaryTypes,
     RequestFiles,
     HttpxSendArgs,
@@ -95,6 +101,7 @@ from ._exceptions import (
     APIConnectionError,
     APIResponseValidationError,
 )
+from ._utils._logs import redact, redact_cut
 from ._utils._json import openapi_dumps
 
 log: logging.Logger = logging.getLogger(__name__)
@@ -453,6 +460,8 @@ class _BodyBuffer:
         self._limit, self._truncate = _body_limit(response, capped=capped)
         self._chunks: List[bytes] = []
         self._size = 0
+        # Whether the body was cut at the limit or the deadline, which the status error's message reads.
+        self.cut = False
 
     def add(self, pieces: Iterable[bytes]) -> bool:
         """Appends `pieces`; True once a truncated body is full and reading should stop.
@@ -465,6 +474,7 @@ class _BodyBuffer:
                 if not self._truncate:
                     raise _too_large(self._response, self._limit)
                 self._chunks.append(piece[: self._limit - self._size])
+                self.cut = True
                 return True
             self._size += len(piece)
             self._chunks.append(piece)
@@ -478,6 +488,21 @@ class _BodyBuffer:
     def content(self) -> bytes:
         """The body read, decoded and joined."""
         return b"".join(self._chunks)
+
+    def store(self) -> None:
+        """Hands the body read to the response, marking it when it was cut short (see `_body_was_cut`)."""
+        self._response._content = self.content()  # pyright: ignore[reportPrivateUsage]
+        if self.cut:
+            setattr(self._response, _BODY_CUT, True)
+
+
+# The attribute a response read short carries, so the status error masks its message as cut text.
+_BODY_CUT = "_sdk_body_cut"
+
+
+def _body_was_cut(response: httpx.Response) -> bool:
+    """Whether `response`'s error body was cut at its size limit or read deadline before it ended."""
+    return getattr(response, _BODY_CUT, False) is True
 
 
 def _read_body(response: httpx.Response, *, capped: bool, deadline: float | None) -> None:
@@ -499,6 +524,7 @@ def _read_body(response: httpx.Response, *, capped: bool, deadline: float | None
                     break
                 if deadline is not None and time.monotonic() > deadline:
                     if body.truncates:
+                        body.cut = True
                         break
                     raise httpx.ReadTimeout("Timed out reading the response body", request=response.request)
         else:
@@ -507,6 +533,7 @@ def _read_body(response: httpx.Response, *, capped: bool, deadline: float | None
                     break
                 if deadline is not None and time.monotonic() > deadline:
                     if body.truncates:
+                        body.cut = True
                         break
                     raise httpx.ReadTimeout("Timed out reading the response body", request=response.request)
             else:
@@ -517,7 +544,7 @@ def _read_body(response: httpx.Response, *, capped: bool, deadline: float | None
         raise decoding_error(response, exc) from exc
     finally:
         response.close()
-    response._content = body.content()  # pyright: ignore[reportPrivateUsage]
+    body.store()
 
 
 async def _aread_body(response: httpx.Response, *, capped: bool, deadline: float | None) -> None:
@@ -547,13 +574,38 @@ async def _aread_body(response: httpx.Response, *, capped: bool, deadline: float
             except TimeoutError as exc:
                 if not body.truncates:
                     raise httpx.ReadTimeout("Timed out reading the response body", request=response.request) from exc
+                body.cut = True
     except CodingRefused as exc:
         raise _BodyRefused(exc.message, request=response.request) from None
     except zlib.error as exc:
         raise decoding_error(response, exc) from exc
     finally:
         await response.aclose()
-    response._content = body.content()  # pyright: ignore[reportPrivateUsage]
+    body.store()
+
+
+# Each request attempt's resolved credentials, keyed by client and option, while one is being built.
+# The auth properties are read several times for one request (the headers, an operation's own
+# selection, the configured check), and a token provider must run once per attempt, not once per read.
+_RESOLVED_CREDENTIALS: ContextVar[Optional[Dict[Tuple[int, str], Optional[str]]]] = ContextVar(
+    "_RESOLVED_CREDENTIALS", default=None
+)
+
+# The token providers being called right now, by identity. A provider that fetches its token through
+# the client it serves (an OAuth token request) builds a request, which reads the credential again:
+# without this, that read would call the provider again, and so on until `RecursionError`. Keyed by
+# the provider rather than the client so a `copy()`, which shares the provider, is covered too.
+_PROVIDERS_IN_CALL: ContextVar[FrozenSet[int]] = ContextVar("_PROVIDERS_IN_CALL", default=frozenset())
+
+
+@contextmanager
+def _credentials_resolved_once() -> Iterator[None]:
+    """Calls each token provider at most once inside the block, which builds one request attempt."""
+    token = _RESOLVED_CREDENTIALS.set({})
+    try:
+        yield
+    finally:
+        _RESOLVED_CREDENTIALS.reset(token)
 
 
 @dataclass
@@ -667,11 +719,13 @@ class PageInfo:
 
     @override
     def __repr__(self) -> str:
+        # Printed, so a next-page link a server returned shows without its userinfo or a credential
+        # query value, by the log's rule; `url`, `json` and `params` keep their real values.
         if self.url:
-            return f"{self.__class__.__name__}(url={self.url})"
+            return redact(f"{self.__class__.__name__}(url={self.url})")
         if self.json:
-            return f"{self.__class__.__name__}(json={self.json})"
-        return f"{self.__class__.__name__}(params={self.params})"
+            return redact(f"{self.__class__.__name__}(json={self.json})")
+        return redact(f"{self.__class__.__name__}(params={self.params})")
 
 
 class BasePage(GenericModel, Generic[_T]):
@@ -919,7 +973,8 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
     _client: _HttpxClientT
     _version: str
     _base_url: URL
-    max_retries: int
+    _max_retries: int
+    _max_retries_given: bool
     timeout: Union[float, Timeout, None]
     _strict_response_validation: bool
     _idempotency_header: str | None
@@ -931,14 +986,18 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
         version: str,
         base_url: str | URL,
         _strict_response_validation: bool,
-        max_retries: int = DEFAULT_MAX_RETRIES,
+        max_retries: int | NotGiven = not_given,
         timeout: float | Timeout | None = DEFAULT_TIMEOUT,
         custom_headers: Mapping[str, str | Omit] | None = None,
         custom_query: Mapping[str, object] | None = None,
     ) -> None:
         self._version = version
         self._base_url = self._enforce_trailing_slash(URL(base_url))
-        self.max_retries = max_retries
+        # Whether the caller chose the count rather than inheriting `DEFAULT_MAX_RETRIES`. A method with its
+        # own configured count defers to a chosen one, even one equal to the default (`max_retries=0` must
+        # disable retries when the default is already 0), so this is recorded rather than compared by value.
+        self._max_retries_given = is_given(max_retries)
+        self._max_retries = max_retries if is_given(max_retries) else DEFAULT_MAX_RETRIES
         self.timeout = timeout
         self._custom_headers = custom_headers or {}
         self._custom_query = custom_query or {}
@@ -948,8 +1007,20 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
 
         if max_retries is None:  # pyright: ignore[reportUnnecessaryComparison]
             raise TypeError(
-                "max_retries cannot be None. If you want to disable retries, pass `0`; if you want unlimited retries, pass `math.inf` or a very high number; if you want the default behavior, pass `gumlet.DEFAULT_MAX_RETRIES`"
+                "max_retries cannot be None. If you want to disable retries, pass `0`; if you want unlimited retries, pass `math.inf` or a very high number; if you want the default behavior, leave it out"
             )
+
+    @property
+    def max_retries(self) -> int:
+        """Retries after the first attempt for every request, unless a request sets its own."""
+        return self._max_retries
+
+    @max_retries.setter
+    def max_retries(self, value: int) -> None:
+        # Assigning a count chooses it just as passing one does, so `copy` keeps it and a method's
+        # configured count defers to it.
+        self._max_retries = value
+        self._max_retries_given = True
 
     def _enforce_trailing_slash(self, url: URL) -> URL:
         if url.raw_path.endswith(b"/"):
@@ -975,6 +1046,10 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
                 err_msg = f"Error code: {response.status_code} - {body}"
             except Exception:
                 err_msg = err_text or f"Error code: {response.status_code}"
+            if _body_was_cut(response):
+                # A body cut at its limit or deadline can end inside a URL's userinfo, before the `@`
+                # the printed-URL rule masks up to; `APIError.__init__` masks the rest.
+                err_msg = redact_cut(err_msg)
 
         return self._make_status_error(err_msg, body=body, response=response)
 
@@ -991,6 +1066,46 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
     def _auth_by_scheme(self) -> dict[str, SchemeCredentials]:
         """The credentials each security scheme is sent with, by the scheme's name in the document."""
         return {}
+
+    def _resolve_credential(self, name: str, value: Union[str, AuthTokenProvider, None]) -> Optional[str]:
+        """
+        The credential a client option holds: the string itself, or what its token provider returns.
+
+        A provider is called each time the credential is applied, so a rotating or fetched token needs
+        no new client. Inside a request attempt it is called once however often the attempt reads the
+        credential, and again on each retry. `None` from it leaves the credential unset. Providers are
+        synchronous: an awaitable is refused rather than sent as text. A provider that makes a request
+        through this client (an OAuth token request) sees the credential unset on that request rather
+        than being called again.
+        """
+        if value is None or isinstance(value, str):
+            return value
+        resolved_credentials = _RESOLVED_CREDENTIALS.get()
+        key = (id(self), name)
+        if resolved_credentials is not None and key in resolved_credentials:
+            return resolved_credentials[key]
+        in_call = _PROVIDERS_IN_CALL.get()
+        if id(value) in in_call:
+            # Read again while the provider is still producing it: the request the provider is making
+            # goes out without this credential, as a token request should.
+            return None
+        token = _PROVIDERS_IN_CALL.set(in_call | {id(value)})
+        try:
+            resolved: object = value()
+        finally:
+            _PROVIDERS_IN_CALL.reset(token)
+        if resolved is None or isinstance(resolved, str):
+            if resolved_credentials is not None:
+                resolved_credentials[key] = resolved
+            return resolved
+        if inspect.iscoroutine(resolved):
+            # Closed so the interpreter does not also warn that it was never awaited.
+            resolved.close()
+        if inspect.isawaitable(resolved):
+            raise TypeError(f"The `{name}` token provider returned an awaitable; it must return a `str` or `None`")
+        raise TypeError(
+            f"Expected the `{name}` token provider to return a `str` or `None`, got {type(resolved).__name__}"
+        )
 
     def _select_auth(self, security: SecurityOptions) -> SchemeCredentials:
         """
@@ -1289,7 +1404,7 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
             log.debug("Request options: %s", dumped)
         kwargs: dict[str, Any] = {}
 
-        json_data = options.json_data
+        json_data = self._with_client_body_options(options)
         if options.extra_json is not None:
             if json_data is None:
                 json_data = cast(Body, options.extra_json)
@@ -1524,6 +1639,35 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
             **self._custom_query,
         }
 
+    @property
+    def _client_body_options(self) -> dict[str, str]:
+        """The client options sent as fields of a request body (`sendAsBodyParam`), by wire name.
+
+        Each value is the one the client resolved at construction: the argument, then its environment
+        variable, then its configured default. An option resolved to `None` is left out.
+        """
+        return {}
+
+    def _with_client_body_options(self, options: FinalRequestOptions) -> Body | None:
+        """The request's body with the client's body options added under its own fields.
+
+        Only a body the generated method marked (`body_option_reserved`: a JSON, form or multipart
+        body) takes them, and of those only one that is a mapping at runtime, so an array or scalar
+        JSON value is sent as it is. A field the call set wins, an explicit `None` included, so the
+        test is on the key; so does a reserved name (a multipart file part), set or not. The caller's
+        `extra_body` is merged over the result afterwards, so it wins over both.
+        """
+        json_data = options.json_data
+        reserved = options.body_option_reserved
+        if reserved is None or not is_mapping(json_data):
+            return json_data
+        added = {
+            name: value
+            for name, value in self._client_body_options.items()
+            if name not in json_data and name not in reserved
+        }
+        return {**added, **json_data} if added else json_data
+
     def _validate_headers(
         self,
         headers: Headers,  # noqa: ARG002
@@ -1539,8 +1683,9 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
 
     @property
     def user_agent(self) -> str:
-        # A literal rather than `self.__class__.__name__`, so the sync and async clients send the
-        # same product and a subclass cannot change it.
+        # A literal rather than `self.__class__.__name__`, so a subclass cannot change the product
+        # and the async client reads `<Name>Async` rather than its class name `Async<Name>`.
+        # `AsyncAPIClient` overrides this with that async product.
         return f"Gumlet/Python {self._version}"
 
     @property
@@ -1695,7 +1840,7 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
         *,
         version: str,
         base_url: str | URL,
-        max_retries: int = DEFAULT_MAX_RETRIES,
+        max_retries: int | NotGiven = not_given,
         timeout: float | Timeout | None | NotGiven = not_given,
         http_client: httpx.Client | None = None,
         custom_headers: Mapping[str, str | Omit] | None = None,
@@ -1883,7 +2028,8 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
             options = self._prepare_options(options)
 
             remaining_retries = max_retries - retries_taken
-            request = self._build_request(options, retries_taken=retries_taken)
+            with _credentials_resolved_once():
+                request = self._build_request(options, retries_taken=retries_taken)
             self._prepare_request(request)
 
             custom_auth = self._custom_auth(options.security)
@@ -2423,7 +2569,7 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
         version: str,
         base_url: str | URL,
         _strict_response_validation: bool,
-        max_retries: int = DEFAULT_MAX_RETRIES,
+        max_retries: int | NotGiven = not_given,
         timeout: float | Timeout | None | NotGiven = not_given,
         http_client: httpx.AsyncClient | None = None,
         custom_headers: Mapping[str, str | Omit] | None = None,
@@ -2465,6 +2611,13 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
             # Used by generated `with_options(_extra_kwargs=...)` for HTTPX client configuration.
             **kwargs,
         )
+
+    @property
+    @override
+    def user_agent(self) -> str:
+        # The async client names itself (`<Name>Async/Python`), so a server can tell which client
+        # sent a request while both report the same SDK name; the sync client keeps `<Name>/Python`.
+        return f"GumletAsync/Python {self._version}"
 
     def is_closed(self) -> bool:
         return self._client.is_closed
@@ -2601,7 +2754,8 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
             options = await self._prepare_options(options)
 
             remaining_retries = max_retries - retries_taken
-            request = self._build_request(options, retries_taken=retries_taken)
+            with _credentials_resolved_once():
+                request = self._build_request(options, retries_taken=retries_taken)
             await self._prepare_request(request)
 
             custom_auth = self._custom_auth(options.security)
@@ -2992,6 +3146,23 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
         return self._request_api_list(model, page, opts, cursor_config=cursor_config)
 
 
+def _check_max_retries(max_retries: int | NotGiven) -> None:
+    """Refuses a `None` retry count, as the client constructor does, before it reaches a retry loop."""
+    if max_retries is None:  # pyright: ignore[reportUnnecessaryComparison]
+        raise TypeError("max_retries cannot be None. If you want to disable retries, pass `0`")
+
+
+def _resolve_max_retries(client: BaseClient[Any, Any], max_retries: int | NotGiven) -> int:
+    """The retry count a call resolved (its own, or its operation's), else the client's; refuses `None`.
+
+    The one place the runtime helpers that send outside `make_request_options` (a signed upload's
+    transfer, a signed or requested URL's fetch) turn a call's `max_retries` into a count, so each
+    resolves it, and refuses a bad one, the way an ordinary request does.
+    """
+    _check_max_retries(max_retries)
+    return client.max_retries if isinstance(max_retries, NotGiven) else max_retries
+
+
 def make_request_options(
     *,
     query: Query | None = None,
@@ -3000,8 +3171,10 @@ def make_request_options(
     extra_body: Body | None = None,
     idempotency_key: str | None = None,
     timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    max_retries: int | NotGiven = not_given,
     post_parser: PostParser | NotGiven = not_given,
     security: SecurityOptions | None = None,
+    body_option_reserved: Sequence[str] | None = None,
 ) -> RequestOptions:
     """Create a dict of type RequestOptions without keys of NotGiven values."""
     options: RequestOptions = {}
@@ -3020,6 +3193,12 @@ def make_request_options(
     if not isinstance(timeout, NotGiven):
         options["timeout"] = timeout
 
+    # The call's own retry count, or the method's configured one; `FinalRequestOptions.get_max_retries`
+    # prefers it over the client's.
+    if is_given(max_retries):
+        _check_max_retries(max_retries)
+        options["max_retries"] = max_retries
+
     if idempotency_key is not None:
         options["idempotency_key"] = idempotency_key
 
@@ -3029,6 +3208,9 @@ def make_request_options(
 
     if security is not None:
         options["security"] = security
+
+    if body_option_reserved is not None:
+        options["body_option_reserved"] = body_option_reserved
 
     return options
 

@@ -61,6 +61,7 @@ class VideoPlaylistsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoPlaylistCreateResponse:
         """
@@ -75,6 +76,7 @@ class VideoPlaylistsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -107,6 +109,7 @@ class VideoPlaylistsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoPlaylistCreateResponse,
@@ -115,7 +118,7 @@ class VideoPlaylistsResource(SyncAPIResource):
     def list_all(
         self,
         *,
-        workspace_id: str | Omit = omit,
+        workspace_id: str,
         collection_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -123,6 +126,7 @@ class VideoPlaylistsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> VideoPlaylistListAllResponse:
         """
         Get all playlists for given workspace
@@ -134,13 +138,16 @@ class VideoPlaylistsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             VideoPlaylistListAllResponse: 200
 
         Example:
             ```python
-            video_playlist = client.video_playlists.list_all()
+            video_playlist = client.video_playlists.list_all(
+                workspace_id="workspace_id",
+            )
             ```
         """
         return self._get(
@@ -150,6 +157,7 @@ class VideoPlaylistsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"workspace_id": workspace_id, "collection_id": collection_id},
                     video_playlist_list_all_params.VideoPlaylistListAllParams,
@@ -169,6 +177,7 @@ class VideoPlaylistsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoPlaylistCreateAssetResponse:
         """
@@ -181,6 +190,7 @@ class VideoPlaylistsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -214,6 +224,7 @@ class VideoPlaylistsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoPlaylistCreateAssetResponse,
@@ -230,6 +241,7 @@ class VideoPlaylistsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoPlaylistDeleteAssetResponse:
         """
@@ -242,6 +254,7 @@ class VideoPlaylistsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -269,6 +282,7 @@ class VideoPlaylistsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoPlaylistDeleteAssetResponse,
@@ -289,6 +303,7 @@ class VideoPlaylistsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoPlaylistUpdateResponse:
         """
@@ -305,6 +320,7 @@ class VideoPlaylistsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -361,6 +377,7 @@ class VideoPlaylistsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoPlaylistUpdateResponse,
@@ -376,6 +393,7 @@ class VideoPlaylistsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> None:
         """
@@ -387,6 +405,7 @@ class VideoPlaylistsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Example:
@@ -407,6 +426,7 @@ class VideoPlaylistsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
@@ -426,6 +446,7 @@ class VideoPlaylistsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> VideoPlaylistListAssetsResponse:
         """
         Get a list of all assets inside playlist. You can choose in which order are assets returned.
@@ -440,6 +461,7 @@ class VideoPlaylistsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             VideoPlaylistListAssetsResponse: 200
@@ -463,6 +485,7 @@ class VideoPlaylistsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"sort_by": sort_by, "sort_order": sort_order, "page_number": page_number, "page_size": page_size},
                     video_playlist_list_assets_params.VideoPlaylistListAssetsParams,
@@ -486,6 +509,7 @@ class VideoPlaylistsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoPlaylistReorderAssetResponse: ...
 
@@ -502,6 +526,7 @@ class VideoPlaylistsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoPlaylistReorderAssetResponse: ...
 
@@ -522,6 +547,7 @@ class VideoPlaylistsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoPlaylistReorderAssetResponse:
         """
@@ -539,6 +565,7 @@ class VideoPlaylistsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -576,6 +603,7 @@ class VideoPlaylistsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoPlaylistReorderAssetResponse,
@@ -604,6 +632,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoPlaylistCreateResponse:
         """
@@ -618,6 +647,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -650,6 +680,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoPlaylistCreateResponse,
@@ -658,7 +689,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
     async def list_all(
         self,
         *,
-        workspace_id: str | Omit = omit,
+        workspace_id: str,
         collection_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -666,6 +697,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> VideoPlaylistListAllResponse:
         """
         Get all playlists for given workspace
@@ -677,13 +709,16 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             VideoPlaylistListAllResponse: 200
 
         Example:
             ```python
-            video_playlist = await client.video_playlists.list_all()
+            video_playlist = await client.video_playlists.list_all(
+                workspace_id="workspace_id",
+            )
             ```
         """
         return await self._get(
@@ -693,6 +728,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"workspace_id": workspace_id, "collection_id": collection_id},
                     video_playlist_list_all_params.VideoPlaylistListAllParams,
@@ -712,6 +748,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoPlaylistCreateAssetResponse:
         """
@@ -724,6 +761,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -757,6 +795,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoPlaylistCreateAssetResponse,
@@ -773,6 +812,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoPlaylistDeleteAssetResponse:
         """
@@ -785,6 +825,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -812,6 +853,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoPlaylistDeleteAssetResponse,
@@ -832,6 +874,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoPlaylistUpdateResponse:
         """
@@ -848,6 +891,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -904,6 +948,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoPlaylistUpdateResponse,
@@ -919,6 +964,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> None:
         """
@@ -930,6 +976,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Example:
@@ -950,6 +997,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
@@ -969,6 +1017,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> VideoPlaylistListAssetsResponse:
         """
         Get a list of all assets inside playlist. You can choose in which order are assets returned.
@@ -983,6 +1032,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             VideoPlaylistListAssetsResponse: 200
@@ -1006,6 +1056,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"sort_by": sort_by, "sort_order": sort_order, "page_number": page_number, "page_size": page_size},
                     video_playlist_list_assets_params.VideoPlaylistListAssetsParams,
@@ -1029,6 +1080,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoPlaylistReorderAssetResponse: ...
 
@@ -1045,6 +1097,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoPlaylistReorderAssetResponse: ...
 
@@ -1065,6 +1118,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoPlaylistReorderAssetResponse:
         """
@@ -1082,6 +1136,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -1119,6 +1174,7 @@ class AsyncVideoPlaylistsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoPlaylistReorderAssetResponse,

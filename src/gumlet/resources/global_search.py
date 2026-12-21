@@ -47,6 +47,7 @@ class GlobalSearchResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> GlobalSearchSearchResponse:
         """
         Search all video assets / playlists / folders etc across workspaces.
@@ -64,6 +65,7 @@ class GlobalSearchResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             GlobalSearchSearchResponse: Successful response
@@ -87,6 +89,7 @@ class GlobalSearchResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {
                         "search_query": search_query,
@@ -131,6 +134,7 @@ class AsyncGlobalSearchResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> GlobalSearchSearchResponse:
         """
         Search all video assets / playlists / folders etc across workspaces.
@@ -148,6 +152,7 @@ class AsyncGlobalSearchResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             GlobalSearchSearchResponse: Successful response
@@ -171,6 +176,7 @@ class AsyncGlobalSearchResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {
                         "search_query": search_query,

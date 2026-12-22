@@ -46,6 +46,7 @@ class MultipartUploadResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> MultipartUploadRetrievePartURLResponse:
         """
         Use this endpoint to retrieve a pre-signed upload URL for the given part number.
@@ -57,6 +58,7 @@ class MultipartUploadResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             MultipartUploadRetrievePartURLResponse: 200
@@ -79,7 +81,11 @@ class MultipartUploadResource(SyncAPIResource):
                 **{"asset_id": asset_id, "part_number": part_number},
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=MultipartUploadRetrievePartURLResponse,
         )
@@ -95,6 +101,7 @@ class MultipartUploadResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> MultipartUploadCompleteResponse:
         """
@@ -107,6 +114,7 @@ class MultipartUploadResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -133,6 +141,7 @@ class MultipartUploadResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=MultipartUploadCompleteResponse,
@@ -148,6 +157,7 @@ class MultipartUploadResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> MultipartUploadAbortResponse:
         """
@@ -159,6 +169,7 @@ class MultipartUploadResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -181,6 +192,7 @@ class MultipartUploadResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=MultipartUploadAbortResponse,
@@ -196,6 +208,7 @@ class MultipartUploadResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> MultipartUploadListResponse:
         """
@@ -207,6 +220,7 @@ class MultipartUploadResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -229,6 +243,7 @@ class MultipartUploadResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=MultipartUploadListResponse,
@@ -255,6 +270,7 @@ class AsyncMultipartUploadResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> MultipartUploadRetrievePartURLResponse:
         """
         Use this endpoint to retrieve a pre-signed upload URL for the given part number.
@@ -266,6 +282,7 @@ class AsyncMultipartUploadResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             MultipartUploadRetrievePartURLResponse: 200
@@ -288,7 +305,11 @@ class AsyncMultipartUploadResource(AsyncAPIResource):
                 **{"asset_id": asset_id, "part_number": part_number},
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=MultipartUploadRetrievePartURLResponse,
         )
@@ -304,6 +325,7 @@ class AsyncMultipartUploadResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> MultipartUploadCompleteResponse:
         """
@@ -316,6 +338,7 @@ class AsyncMultipartUploadResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -342,6 +365,7 @@ class AsyncMultipartUploadResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=MultipartUploadCompleteResponse,
@@ -357,6 +381,7 @@ class AsyncMultipartUploadResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> MultipartUploadAbortResponse:
         """
@@ -368,6 +393,7 @@ class AsyncMultipartUploadResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -390,6 +416,7 @@ class AsyncMultipartUploadResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=MultipartUploadAbortResponse,
@@ -405,6 +432,7 @@ class AsyncMultipartUploadResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> MultipartUploadListResponse:
         """
@@ -416,6 +444,7 @@ class AsyncMultipartUploadResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -438,6 +467,7 @@ class AsyncMultipartUploadResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=MultipartUploadListResponse,

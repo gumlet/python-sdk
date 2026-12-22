@@ -63,6 +63,7 @@ class VideoProfilesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoProfileCreateResponse:
         """
@@ -90,6 +91,7 @@ class VideoProfilesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -134,6 +136,7 @@ class VideoProfilesResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoProfileCreateResponse,
@@ -151,6 +154,7 @@ class VideoProfilesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> VideoProfileListResponse:
         """
         This endpoint retrieves the details of all profiles that have previously been created.
@@ -165,6 +169,7 @@ class VideoProfilesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             VideoProfileListResponse: 200
@@ -184,6 +189,7 @@ class VideoProfilesResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"page_number": page_number, "page_size": page_size, "next_page_token": next_page_token},
                     video_profile_list_params.VideoProfileListParams,
@@ -223,6 +229,7 @@ class VideoProfilesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoProfileUpdateResponse:
         """
@@ -255,6 +262,7 @@ class VideoProfilesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -307,6 +315,7 @@ class VideoProfilesResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoProfileUpdateResponse,
@@ -322,6 +331,7 @@ class VideoProfilesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> VideoProfileRetrieveResponse:
         """
         This endpoint retrieves the details of a video profile that has previously been created.
@@ -332,6 +342,7 @@ class VideoProfilesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             VideoProfileRetrieveResponse: 200
@@ -348,7 +359,11 @@ class VideoProfilesResource(SyncAPIResource):
         return self._get(
             path_template("/video/profiles/{profile_id}", **{"profile_id": profile_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=VideoProfileRetrieveResponse,
         )
@@ -363,6 +378,7 @@ class VideoProfilesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoProfileDeleteResponse:
         """
@@ -374,6 +390,7 @@ class VideoProfilesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -396,6 +413,7 @@ class VideoProfilesResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoProfileDeleteResponse,
@@ -437,6 +455,7 @@ class AsyncVideoProfilesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoProfileCreateResponse:
         """
@@ -464,6 +483,7 @@ class AsyncVideoProfilesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -508,6 +528,7 @@ class AsyncVideoProfilesResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoProfileCreateResponse,
@@ -525,6 +546,7 @@ class AsyncVideoProfilesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> VideoProfileListResponse:
         """
         This endpoint retrieves the details of all profiles that have previously been created.
@@ -539,6 +561,7 @@ class AsyncVideoProfilesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             VideoProfileListResponse: 200
@@ -558,6 +581,7 @@ class AsyncVideoProfilesResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"page_number": page_number, "page_size": page_size, "next_page_token": next_page_token},
                     video_profile_list_params.VideoProfileListParams,
@@ -597,6 +621,7 @@ class AsyncVideoProfilesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoProfileUpdateResponse:
         """
@@ -629,6 +654,7 @@ class AsyncVideoProfilesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -681,6 +707,7 @@ class AsyncVideoProfilesResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoProfileUpdateResponse,
@@ -696,6 +723,7 @@ class AsyncVideoProfilesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> VideoProfileRetrieveResponse:
         """
         This endpoint retrieves the details of a video profile that has previously been created.
@@ -706,6 +734,7 @@ class AsyncVideoProfilesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             VideoProfileRetrieveResponse: 200
@@ -722,7 +751,11 @@ class AsyncVideoProfilesResource(AsyncAPIResource):
         return await self._get(
             path_template("/video/profiles/{profile_id}", **{"profile_id": profile_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=VideoProfileRetrieveResponse,
         )
@@ -737,6 +770,7 @@ class AsyncVideoProfilesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoProfileDeleteResponse:
         """
@@ -748,6 +782,7 @@ class AsyncVideoProfilesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -770,6 +805,7 @@ class AsyncVideoProfilesResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoProfileDeleteResponse,

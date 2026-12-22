@@ -50,6 +50,7 @@ class VideoWorkspacesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> VideoWorkspaceListResponse:
         """
         This endpoint list video workspace which are assigned to the user or token.
@@ -65,6 +66,7 @@ class VideoWorkspacesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             VideoWorkspaceListResponse: 200
@@ -85,6 +87,7 @@ class VideoWorkspacesResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {
                         "page_number": page_number,
@@ -138,6 +141,7 @@ class VideoWorkspacesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoWorkspaceCreateResponse:
         """
@@ -165,6 +169,7 @@ class VideoWorkspacesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -209,6 +214,7 @@ class VideoWorkspacesResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoWorkspaceCreateResponse,
@@ -259,6 +265,7 @@ class VideoWorkspacesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoWorkspaceUpdateResponse:
         """
@@ -290,6 +297,7 @@ class VideoWorkspacesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -346,6 +354,7 @@ class VideoWorkspacesResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoWorkspaceUpdateResponse,
@@ -361,6 +370,7 @@ class VideoWorkspacesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> VideoWorkspaceRetrieveResponse:
         """
         This endpoint get all the data of video workspace that has previously been created.
@@ -371,6 +381,7 @@ class VideoWorkspacesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             VideoWorkspaceRetrieveResponse: 200
@@ -387,7 +398,11 @@ class VideoWorkspacesResource(SyncAPIResource):
         return self._get(
             path_template("/video/workspaces/{workspace_id}", **{"workspace_id": workspace_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=VideoWorkspaceRetrieveResponse,
         )
@@ -402,6 +417,7 @@ class VideoWorkspacesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoWorkspaceDeleteResponse:
         """
@@ -413,6 +429,7 @@ class VideoWorkspacesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -435,6 +452,7 @@ class VideoWorkspacesResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoWorkspaceDeleteResponse,
@@ -463,6 +481,7 @@ class AsyncVideoWorkspacesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> VideoWorkspaceListResponse:
         """
         This endpoint list video workspace which are assigned to the user or token.
@@ -478,6 +497,7 @@ class AsyncVideoWorkspacesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             VideoWorkspaceListResponse: 200
@@ -498,6 +518,7 @@ class AsyncVideoWorkspacesResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {
                         "page_number": page_number,
@@ -551,6 +572,7 @@ class AsyncVideoWorkspacesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoWorkspaceCreateResponse:
         """
@@ -578,6 +600,7 @@ class AsyncVideoWorkspacesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -622,6 +645,7 @@ class AsyncVideoWorkspacesResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoWorkspaceCreateResponse,
@@ -672,6 +696,7 @@ class AsyncVideoWorkspacesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoWorkspaceUpdateResponse:
         """
@@ -703,6 +728,7 @@ class AsyncVideoWorkspacesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -759,6 +785,7 @@ class AsyncVideoWorkspacesResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoWorkspaceUpdateResponse,
@@ -774,6 +801,7 @@ class AsyncVideoWorkspacesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> VideoWorkspaceRetrieveResponse:
         """
         This endpoint get all the data of video workspace that has previously been created.
@@ -784,6 +812,7 @@ class AsyncVideoWorkspacesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             VideoWorkspaceRetrieveResponse: 200
@@ -800,7 +829,11 @@ class AsyncVideoWorkspacesResource(AsyncAPIResource):
         return await self._get(
             path_template("/video/workspaces/{workspace_id}", **{"workspace_id": workspace_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=VideoWorkspaceRetrieveResponse,
         )
@@ -815,6 +848,7 @@ class AsyncVideoWorkspacesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> VideoWorkspaceDeleteResponse:
         """
@@ -826,6 +860,7 @@ class AsyncVideoWorkspacesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -848,6 +883,7 @@ class AsyncVideoWorkspacesResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=VideoWorkspaceDeleteResponse,

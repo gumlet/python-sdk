@@ -13,7 +13,11 @@ class VideoAssetDeleteManyParams(TypedDict, total=False):
     """LIst of asset ids to delete"""
 
     source_id: str
-    """Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility."""
+    """
+    Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility.
+    
+    Deprecated.
+    """
 
     workspace_id: Required[str]
     """Gumlet video workspace ID. Preferred over deprecated `collection_id` / `source_id` (same ID)."""

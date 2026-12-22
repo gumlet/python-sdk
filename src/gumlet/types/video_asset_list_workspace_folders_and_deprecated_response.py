@@ -96,7 +96,11 @@ class AllAsset(BaseModel):
     tag: Optional[str] = None
 
     source_id: Optional[str] = None
-    """Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility."""
+    """
+    Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility.
+    
+    Deprecated.
+    """
 
     input: Optional[AllAssetInput] = None
 
@@ -112,7 +116,11 @@ class Folder(BaseModel):
     name: Optional[str] = None
 
     video_source_id: Optional[str] = None
-    """Deprecated. Use `workspace_id` instead. Still returned for backwards compatibility."""
+    """
+    Deprecated. Use `workspace_id` instead. Still returned for backwards compatibility.
+    
+    Deprecated.
+    """
 
     parent_id: Optional[str] = None
 

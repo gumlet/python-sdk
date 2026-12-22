@@ -52,7 +52,11 @@ class VideoPlaylistUpdateResponse(BaseModel):
     """Playlist ID"""
 
     collection_id: Optional[str] = None
-    """Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility."""
+    """
+    Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility.
+    
+    Deprecated.
+    """
 
     title: Optional[str] = None
     """Updated playlist title"""

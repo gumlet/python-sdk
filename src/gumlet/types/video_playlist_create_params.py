@@ -9,7 +9,11 @@ __all__ = ["VideoPlaylistCreateParams"]
 
 class VideoPlaylistCreateParams(TypedDict, total=False):
     collection_id: str
-    """Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility."""
+    """
+    Deprecated. Use `workspace_id` instead. Still accepted for backwards compatibility.
+    
+    Deprecated.
+    """
 
     title: Required[str]
     """Playlist title"""

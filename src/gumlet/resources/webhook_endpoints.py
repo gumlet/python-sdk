@@ -49,6 +49,7 @@ class WebhookEndpointsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WebhookEndpointRetrieveResponse:
         """
         Retrieve details of a single webhook by ID.
@@ -59,6 +60,7 @@ class WebhookEndpointsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WebhookEndpointRetrieveResponse: Successful response
@@ -75,7 +77,11 @@ class WebhookEndpointsResource(SyncAPIResource):
         return self._get(
             path_template("/org/webhooks/{webhook_id}", **{"webhook_id": webhook_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WebhookEndpointRetrieveResponse,
         )
@@ -125,6 +131,7 @@ class WebhookEndpointsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> WebhookEndpointCreateResponse:
         """
@@ -139,6 +146,7 @@ class WebhookEndpointsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -171,6 +179,7 @@ class WebhookEndpointsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=WebhookEndpointCreateResponse,
@@ -185,6 +194,7 @@ class WebhookEndpointsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WebhookEndpointListResponse:
         """
         List all webhooks.
@@ -194,6 +204,7 @@ class WebhookEndpointsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WebhookEndpointListResponse: Successful response
@@ -206,7 +217,11 @@ class WebhookEndpointsResource(SyncAPIResource):
         return self._get(
             "/org/webhooks",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WebhookEndpointListResponse,
         )
@@ -258,6 +273,7 @@ class WebhookEndpointsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> WebhookEndpointUpdateResponse:
         """
@@ -273,6 +289,7 @@ class WebhookEndpointsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -304,6 +321,7 @@ class WebhookEndpointsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=WebhookEndpointUpdateResponse,
@@ -319,6 +337,7 @@ class WebhookEndpointsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> WebhookEndpointDeleteResponse:
         """
@@ -330,6 +349,7 @@ class WebhookEndpointsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -352,6 +372,7 @@ class WebhookEndpointsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=WebhookEndpointDeleteResponse,
@@ -370,6 +391,7 @@ class WebhookEndpointsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WebhookEndpointHistoryResponse:
         """
         Get delivery history logs for a given webhook.
@@ -385,6 +407,7 @@ class WebhookEndpointsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WebhookEndpointHistoryResponse: Successful response
@@ -407,6 +430,7 @@ class WebhookEndpointsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"page_number": page_number, "page_size": page_size, "next_page_token": next_page_token},
                     webhook_endpoint_history_params.WebhookEndpointHistoryParams,
@@ -435,6 +459,7 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WebhookEndpointRetrieveResponse:
         """
         Retrieve details of a single webhook by ID.
@@ -445,6 +470,7 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WebhookEndpointRetrieveResponse: Successful response
@@ -461,7 +487,11 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
         return await self._get(
             path_template("/org/webhooks/{webhook_id}", **{"webhook_id": webhook_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WebhookEndpointRetrieveResponse,
         )
@@ -511,6 +541,7 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> WebhookEndpointCreateResponse:
         """
@@ -525,6 +556,7 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -557,6 +589,7 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=WebhookEndpointCreateResponse,
@@ -571,6 +604,7 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WebhookEndpointListResponse:
         """
         List all webhooks.
@@ -580,6 +614,7 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WebhookEndpointListResponse: Successful response
@@ -592,7 +627,11 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
         return await self._get(
             "/org/webhooks",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WebhookEndpointListResponse,
         )
@@ -644,6 +683,7 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> WebhookEndpointUpdateResponse:
         """
@@ -659,6 +699,7 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -690,6 +731,7 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=WebhookEndpointUpdateResponse,
@@ -705,6 +747,7 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> WebhookEndpointDeleteResponse:
         """
@@ -716,6 +759,7 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -738,6 +782,7 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=WebhookEndpointDeleteResponse,
@@ -756,6 +801,7 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WebhookEndpointHistoryResponse:
         """
         Get delivery history logs for a given webhook.
@@ -771,6 +817,7 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WebhookEndpointHistoryResponse: Successful response
@@ -793,6 +840,7 @@ class AsyncWebhookEndpointsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"page_number": page_number, "page_size": page_size, "next_page_token": next_page_token},
                     webhook_endpoint_history_params.WebhookEndpointHistoryParams,

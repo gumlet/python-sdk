@@ -3,6 +3,8 @@
 # Smoke tests for one part of the client; see tests/smoke_support.py for how to run them.
 from __future__ import annotations
 
+import pytest
+
 from tests.smoke_support import client, smoke_case
 
 
@@ -207,13 +209,14 @@ class TestVideoAssets:
         path="/video/workspaces/{workspace_id}/list",
     )
     def test_method_list_workspace_folders_and_deprecated(self) -> None:
-        video_asset = client.video_assets.list_workspace_folders_and_deprecated(
-            workspace_id="workspaceId",
-            type="all",
-            offset=0,
-            size=20,
-            signed_token="false",
-        )
+        with pytest.warns(DeprecationWarning):
+            video_asset = client.video_assets.list_workspace_folders_and_deprecated(
+                workspace_id="workspaceId",
+                type="all",
+                offset=0,
+                size=20,
+                signed_token="false",
+            )
 
     @smoke_case(
         "videoAssets.listWorkspaceFoldersAndDeprecated:all",
@@ -221,25 +224,26 @@ class TestVideoAssets:
         path="/video/workspaces/{workspace_id}/list",
     )
     def test_method_list_workspace_folders_and_deprecated_with_all_params(self) -> None:
-        video_asset = client.video_assets.list_workspace_folders_and_deprecated(
-            workspace_id="workspaceId",
-            type="all",
-            parent_id="parent_id",
-            title="title",
-            status="status",
-            tag="tag",
-            playlist_id="playlist_id",
-            start_date="2024-01-01",
-            end_date="2024-01-01",
-            min_duration=1,
-            max_duration=1,
-            sort_by="title",
-            order_by="asc",
-            search_index="search_index_for_asset_list",
-            offset=0,
-            size=20,
-            signed_token="false",
-        )
+        with pytest.warns(DeprecationWarning):
+            video_asset = client.video_assets.list_workspace_folders_and_deprecated(
+                workspace_id="workspaceId",
+                type="all",
+                parent_id="parent_id",
+                title="title",
+                status="status",
+                tag="tag",
+                playlist_id="playlist_id",
+                start_date="2024-01-01",
+                end_date="2024-01-01",
+                min_duration=1,
+                max_duration=1,
+                sort_by="title",
+                order_by="asc",
+                search_index="search_index_for_asset_list",
+                offset=0,
+                size=20,
+                signed_token="false",
+            )
 
     @smoke_case("videoAssets.list:required", operation="list", path="/video/assets/list/{workspace_id}")
     def test_method_list(self) -> None:

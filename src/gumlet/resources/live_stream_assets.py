@@ -61,6 +61,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> LiveStreamAssetCreateResponse:
         """
@@ -77,6 +78,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -109,6 +111,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=LiveStreamAssetCreateResponse,
@@ -126,6 +129,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> LiveStreamAssetUpdateResponse:
         """
@@ -139,6 +143,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -167,6 +172,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=LiveStreamAssetUpdateResponse,
@@ -182,6 +188,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> LiveStreamAssetRetrieveStatusResponse:
         """
         This endpoint retrieves the details of a live video asset that has previously been created.
@@ -192,6 +199,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             LiveStreamAssetRetrieveStatusResponse: 200
@@ -208,7 +216,11 @@ class LiveStreamAssetsResource(SyncAPIResource):
         return self._get(
             path_template("/video/live/assets/{live_asset_id}", **{"live_asset_id": live_asset_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=LiveStreamAssetRetrieveStatusResponse,
         )
@@ -223,6 +235,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> LiveStreamAssetDeleteResponse:
         """
@@ -234,6 +247,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -256,6 +270,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=LiveStreamAssetDeleteResponse,
@@ -271,6 +286,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> LiveStreamAssetCompleteResponse:
         """
@@ -282,6 +298,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -304,6 +321,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=LiveStreamAssetCompleteResponse,
@@ -323,6 +341,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> LiveStreamAssetFilterResponse:
         """
         This endpoint lists live assets on the basis of `status` for the given `live_source_id`.
@@ -339,6 +358,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             LiveStreamAssetFilterResponse: 200
@@ -361,6 +381,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {
                         "status": status,
@@ -384,6 +405,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> None:
         """
@@ -395,6 +417,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Example:
@@ -415,6 +438,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
@@ -431,6 +455,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> LiveStreamAssetUploadResponse:
         """
@@ -443,6 +468,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -471,6 +497,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=LiveStreamAssetUploadResponse,
@@ -486,6 +513,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> LiveStreamAssetStatusHistoryResponse:
         """
         This endpoint retrieves the history of a live video asset that has previously been created.
@@ -496,6 +524,7 @@ class LiveStreamAssetsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             LiveStreamAssetStatusHistoryResponse: 200
@@ -512,7 +541,11 @@ class LiveStreamAssetsResource(SyncAPIResource):
         return self._get(
             path_template("/video/live/assets/{live_asset_id}/history", **{"live_asset_id": live_asset_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=LiveStreamAssetStatusHistoryResponse,
         )
@@ -542,6 +575,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> LiveStreamAssetCreateResponse:
         """
@@ -558,6 +592,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -590,6 +625,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=LiveStreamAssetCreateResponse,
@@ -607,6 +643,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> LiveStreamAssetUpdateResponse:
         """
@@ -620,6 +657,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -648,6 +686,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=LiveStreamAssetUpdateResponse,
@@ -663,6 +702,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> LiveStreamAssetRetrieveStatusResponse:
         """
         This endpoint retrieves the details of a live video asset that has previously been created.
@@ -673,6 +713,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             LiveStreamAssetRetrieveStatusResponse: 200
@@ -689,7 +730,11 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
         return await self._get(
             path_template("/video/live/assets/{live_asset_id}", **{"live_asset_id": live_asset_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=LiveStreamAssetRetrieveStatusResponse,
         )
@@ -704,6 +749,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> LiveStreamAssetDeleteResponse:
         """
@@ -715,6 +761,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -737,6 +784,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=LiveStreamAssetDeleteResponse,
@@ -752,6 +800,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> LiveStreamAssetCompleteResponse:
         """
@@ -763,6 +812,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -785,6 +835,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=LiveStreamAssetCompleteResponse,
@@ -804,6 +855,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> LiveStreamAssetFilterResponse:
         """
         This endpoint lists live assets on the basis of `status` for the given `live_source_id`.
@@ -820,6 +872,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             LiveStreamAssetFilterResponse: 200
@@ -842,6 +895,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {
                         "status": status,
@@ -865,6 +919,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> None:
         """
@@ -876,6 +931,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Example:
@@ -896,6 +952,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
@@ -912,6 +969,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> LiveStreamAssetUploadResponse:
         """
@@ -924,6 +982,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
             idempotency_key: Override or provide the idempotency key for this request.
 
         Returns:
@@ -952,6 +1011,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 idempotency_key=idempotency_key,
             ),
             cast_to=LiveStreamAssetUploadResponse,
@@ -967,6 +1027,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> LiveStreamAssetStatusHistoryResponse:
         """
         This endpoint retrieves the history of a live video asset that has previously been created.
@@ -977,6 +1038,7 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             LiveStreamAssetStatusHistoryResponse: 200
@@ -993,7 +1055,11 @@ class AsyncLiveStreamAssetsResource(AsyncAPIResource):
         return await self._get(
             path_template("/video/live/assets/{live_asset_id}/history", **{"live_asset_id": live_asset_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=LiveStreamAssetStatusHistoryResponse,
         )

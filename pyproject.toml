@@ -1,6 +1,6 @@
 [project]
 name = "gumlet"
-version = "1.7.1" # x-release-please-version
+version = "1.7.2" # x-release-please-version
 description = "Gumlet helps developers deliver online video and images. This API encompasses Gumlet Video, Image and Video Analytics functionality to help you build your products better and faster than ever before."
 readme = "README.md"
 license = "Apache-2.0"
@@ -8,6 +8,14 @@ authors = [
   { name = "Gumlet", email = "support@gumlet.com"},
 ]
 requires-python = ">= 3.9"
+classifiers = [
+  "Typing :: Typed",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
 dependencies = [
   "httpx>=0.23.0, <1",
   "pydantic>=1.9.0, <3",

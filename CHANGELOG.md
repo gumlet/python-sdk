@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.7.2](https://github.com/gumlet/python-sdk/compare/v1.7.1...v1.7.2) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 5 breaking changes to the SDK surface.
+    - request-shape `GET video/playlist.workspace_id` — required in after only (breaking: request field became required; existing calls may lack it)
+    - types-classes `types/folder_update_response.py:FolderUpdateResponse2` — class only in before (breaking: removed; UnionMember0, UnionMember1 appeared in its place, likely a rename)
+    - request-shape `GET video/playlist.workspace_id` — optional wrapper only in before (review: direction-dependent; read the hunk)
+    - …and 2 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (99 changes) ([440a75b](https://github.com/gumlet/python-sdk/commit/440a75b35daadbf4788eb57443a2b8f974fcfdcb))
+
+
+### Chores
+
+* **api:** update generated SDK content ([6d8a7bc](https://github.com/gumlet/python-sdk/commit/6d8a7bc8c3b88c9b924f545d9014c274bc181b47))
+* **api:** update SDK repository content ([0df13de](https://github.com/gumlet/python-sdk/commit/0df13ded8caf1c591bd4c30a244fba3403819c82))
+* release 1.7.2 ([9fa3ac3](https://github.com/gumlet/python-sdk/commit/9fa3ac32ec498f55170e3cb0ecc966712e4b5d4b))
+
 ## [1.7.1](https://github.com/gumlet/python-sdk/compare/v1.7.0...v1.7.1) (2026-11-30)
 
 
